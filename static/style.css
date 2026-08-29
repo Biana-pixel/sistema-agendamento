@@ -1,0 +1,745 @@
+/* ======================================================
+   RESET
+====================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #ecfdf5, #f8fafc);
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+
+/* ======================================================
+   TOPO
+====================================================== */
+
+.topo {
+    width: 100%;
+    background: linear-gradient(135deg, #047857, #10b981);
+    color: white;
+
+    padding: 28px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.topo h1 {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.topo p {
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+#btnNovoAgendamento {
+    border: none;
+    background: white;
+    color: #047857;
+
+    padding: 13px 20px;
+
+    border-radius: 12px;
+
+    font-weight: bold;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#btnNovoAgendamento:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ======================================================
+   MAIN
+====================================================== */
+
+main {
+    width: 92%;
+    max-width: 1250px;
+
+    margin: 35px auto;
+
+    display: grid;
+
+    grid-template-columns: 420px 1fr;
+
+    gap: 25px;
+}
+
+
+/* ======================================================
+   CALENDÁRIO
+====================================================== */
+
+.calendario,
+.agenda-dia {
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+.cabecalho-calendario {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.cabecalho-calendario h2 {
+    font-size: 20px;
+    color: #334155;
+}
+
+.cabecalho-calendario button {
+    width: 38px;
+    height: 38px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #d1fae5;
+
+    color: #047857;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.cabecalho-calendario button:hover {
+    background: #059669;
+    color: white;
+}
+
+
+/* ======================================================
+   DIAS DA SEMANA
+====================================================== */
+
+.dias-semana {
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    text-align: center;
+
+    margin-bottom: 10px;
+}
+
+.dias-semana span {
+    font-size: 11px;
+
+    font-weight: bold;
+
+    color: #94a3b8;
+}
+
+
+/* ======================================================
+   DIAS
+====================================================== */
+
+.dias-calendario {
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 7px;
+}
+
+.dia {
+    min-height: 48px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    position: relative;
+
+    transition: 0.2s;
+}
+
+.dia:hover {
+    background: #ecfdf5;
+}
+
+.dia-numero {
+    font-size: 14px;
+}
+
+.dia.hoje {
+    background: #d1fae5;
+
+    color: #047857;
+
+    font-weight: bold;
+}
+
+.dia.selecionado {
+    background: linear-gradient(
+        135deg,
+        #047857,
+        #10b981
+    );
+
+    color: white;
+
+    box-shadow: 0 5px 12px rgba(5, 150, 105, 0.3);
+}
+
+.dia.vazio {
+    cursor: default;
+}
+
+.indicador {
+    width: 5px;
+    height: 5px;
+
+    background: #10b981;
+
+    border-radius: 50%;
+
+    margin-top: 3px;
+}
+
+.dia.selecionado .indicador {
+    background: white;
+}
+
+
+/* ======================================================
+   AGENDA
+====================================================== */
+
+.titulo-dia {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#textoData {
+    color: #94a3b8;
+
+    font-size: 13px;
+}
+
+#dataSelecionada {
+    margin-top: 4px;
+
+    font-size: 23px;
+
+    color: #1e293b;
+}
+
+#contadorDia {
+    background: #d1fae5;
+
+    color: #047857;
+
+    padding: 8px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+
+/* ======================================================
+   HORÁRIOS
+====================================================== */
+
+.lista-horarios {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.horario {
+    display: grid;
+
+    grid-template-columns: 65px 1fr;
+
+    gap: 15px;
+
+    min-height: 65px;
+
+    align-items: center;
+}
+
+.hora {
+    font-size: 13px;
+
+    font-weight: bold;
+
+    color: #64748b;
+
+    text-align: right;
+}
+
+.disponivel {
+    border: 2px dashed #cbd5e1;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    color: #94a3b8;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.disponivel:hover {
+    border-color: #10b981;
+
+    background: #ecfdf5;
+
+    color: #047857;
+}
+
+
+/* ======================================================
+   ATENDIMENTO
+====================================================== */
+
+.atendimento {
+    border-radius: 14px;
+
+    padding: 14px 16px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-left: 5px solid #059669;
+
+    background: #f0fdf4;
+}
+
+.info-atendimento h3 {
+    font-size: 15px;
+
+    margin-bottom: 5px;
+}
+
+.info-atendimento p {
+    font-size: 12px;
+
+    color: #64748b;
+
+    margin-top: 3px;
+}
+
+.status {
+    display: inline-block;
+
+    margin-top: 7px;
+
+    padding: 4px 8px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    background: #d1fae5;
+
+    color: #047857;
+}
+
+
+/* ======================================================
+   CORES DOS STATUS
+====================================================== */
+
+.status-confirmado {
+    border-left-color: #059669;
+}
+
+.status-confirmado .status {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.status-concluido {
+    border-left-color: #2563eb;
+}
+
+.status-concluido .status {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-cancelado {
+    border-left-color: #dc2626;
+
+    opacity: 0.65;
+}
+
+.status-cancelado .status {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* ======================================================
+   BOTÕES DE AÇÃO
+====================================================== */
+
+.acoes {
+    display: flex;
+
+    gap: 7px;
+}
+
+.acoes button {
+    width: 36px;
+    height: 36px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    font-size: 15px;
+}
+
+.btn-editar {
+    background: #d1fae5;
+}
+
+.btn-editar:hover {
+    background: #a7f3d0;
+
+    transform: scale(1.05);
+}
+
+.btn-excluir {
+    background: #fee2e2;
+}
+
+.btn-excluir:hover {
+    background: #fecaca;
+
+    transform: scale(1.05);
+}
+
+
+/* ======================================================
+   MODAL
+====================================================== */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(15, 23, 42, 0.55);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 1000;
+}
+
+.modal.ativo {
+    display: flex;
+}
+
+.modal-conteudo {
+    width: 100%;
+
+    max-width: 480px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    position: relative;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    animation: aparecer 0.2s ease;
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.fechar {
+    position: absolute;
+
+    right: 18px;
+    top: 15px;
+
+    border: none;
+
+    background: transparent;
+
+    font-size: 28px;
+
+    color: #64748b;
+
+    cursor: pointer;
+}
+
+.modal-conteudo h2 {
+    margin-bottom: 6px;
+
+    color: #047857;
+}
+
+#dataModal {
+    font-size: 13px;
+
+    color: #64748b;
+
+    margin-bottom: 25px;
+}
+
+#formAgendamento {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+#formAgendamento label {
+    font-size: 12px;
+
+    font-weight: bold;
+
+    color: #475569;
+
+    margin-top: 6px;
+}
+
+#formAgendamento input,
+#formAgendamento select {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+#formAgendamento input:focus,
+#formAgendamento select:focus {
+    border-color: #10b981;
+
+    box-shadow: 0 0 0 3px #d1fae5;
+}
+
+.btn-salvar {
+    margin-top: 15px;
+
+    border: none;
+
+    padding: 13px;
+
+    border-radius: 11px;
+
+    background: linear-gradient(
+        135deg,
+        #047857,
+        #10b981
+    );
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-salvar:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25);
+}
+
+
+/* ======================================================
+   MENSAGEM INICIAL
+====================================================== */
+
+.mensagem-inicial {
+    padding: 30px;
+
+    text-align: center;
+
+    color: #94a3b8;
+
+    background: #f8fafc;
+
+    border-radius: 12px;
+}
+
+
+/* ======================================================
+   RODAPÉ
+====================================================== */
+
+footer {
+    text-align: center;
+
+    padding: 25px;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+
+/* ======================================================
+   CELULAR
+====================================================== */
+
+@media (max-width: 850px) {
+
+    .topo {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+    #btnNovoAgendamento {
+        width: 100%;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+
+        width: 95%;
+    }
+
+    .calendario,
+    .agenda-dia {
+        padding: 18px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .topo {
+        padding: 22px 5%;
+    }
+
+    .topo h1 {
+        font-size: 25px;
+    }
+
+    .titulo-dia {
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+    #contadorDia {
+        white-space: nowrap;
+    }
+
+    .horario {
+        grid-template-columns: 50px 1fr;
+
+        gap: 8px;
+    }
+
+    .atendimento {
+        padding: 11px;
+    }
+
+    .acoes {
+        flex-direction: column;
+    }
+
+}

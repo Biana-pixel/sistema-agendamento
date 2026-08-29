@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgendaPro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="topo">
+        <div>
+            <h1>📅 AgendaPro</h1>
+            <p>Organize seus atendimentos em um só lugar.</p>
+        </div>
+
+        <button id="btnNovoAgendamento">
+            + Novo agendamento
+        </button>
+    </header>
+
+
+    <main>
+
+        <!-- CALENDÁRIO -->
+
+        <section class="calendario">
+
+            <div class="cabecalho-calendario">
+
+                <button id="mesAnterior">‹</button>
+
+                <h2 id="mesAtual"></h2>
+
+                <button id="proximoMes">›</button>
+
+            </div>
+
+
+            <div class="dias-semana">
+                <span>DOM</span>
+                <span>SEG</span>
+                <span>TER</span>
+                <span>QUA</span>
+                <span>QUI</span>
+                <span>SEX</span>
+                <span>SÁB</span>
+            </div>
+
+
+            <div id="diasCalendario" class="dias-calendario"></div>
+
+        </section>
+
+
+        <!-- AGENDA DO DIA -->
+
+        <section class="agenda-dia">
+
+            <div class="titulo-dia">
+
+                <div>
+                    <span id="textoData">Agenda do dia</span>
+                    <h2 id="dataSelecionada">Selecione uma data</h2>
+                </div>
+
+                <span id="contadorDia">0 atendimentos</span>
+
+            </div>
+
+
+            <div id="listaHorarios" class="lista-horarios">
+
+                <div class="mensagem-inicial">
+                    👆 Selecione um dia no calendário.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL -->
+
+    <div id="modal" class="modal">
+
+        <div class="modal-conteudo">
+
+            <button id="fecharModal" class="fechar">
+                ×
+            </button>
+
+            <h2>📅 Novo agendamento</h2>
+
+            <p id="dataModal">Escolha os dados do atendimento.</p>
+
+
+            <form id="formAgendamento">
+
+                <input
+                    type="hidden"
+                    id="data_agendamento"
+                >
+
+
+                <label for="cliente">
+                    Cliente
+                </label>
+
+                <input
+                    type="text"
+                    id="cliente"
+                    placeholder="Nome do cliente"
+                    required
+                >
+
+
+                <label for="telefone">
+                    Telefone
+                </label>
+
+                <input
+                    type="text"
+                    id="telefone"
+                    placeholder="(00) 00000-0000"
+                    required
+                >
+
+
+                <label for="servico">
+                    Serviço
+                </label>
+
+                <input
+                    type="text"
+                    id="servico"
+                    placeholder="Ex.: Corte de cabelo"
+                    required
+                >
+
+
+                <label for="horario">
+                    Horário
+                </label>
+
+                <input
+                    type="time"
+                    id="horario"
+                    required
+                >
+
+
+                <label for="status">
+                    Status
+                </label>
+
+                <select id="status">
+
+                    <option value="Agendado">
+                        Agendado
+                    </option>
+
+                    <option value="Confirmado">
+                        Confirmado
+                    </option>
+
+                    <option value="Concluído">
+                        Concluído
+                    </option>
+
+                    <option value="Cancelado">
+                        Cancelado
+                    </option>
+
+                </select>
+
+
+                <button type="submit" class="btn-salvar">
+                    Salvar agendamento
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        <p>AgendaPro • Sistema de Agendamentos</p>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
