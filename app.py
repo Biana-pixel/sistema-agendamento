@@ -18,7 +18,7 @@ def conectar_banco():
         port=int(os.getenv("DB_PORT", 3306)),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
-        database="sistema_agendamento"
+        database=os.getenv("DB_NAME")
     )
 
 
@@ -88,7 +88,6 @@ def adicionar_agendamento():
         conexao = conectar_banco()
         cursor = conexao.cursor()
 
-
         # Verificar horário ocupado
 
         cursor.execute("""
@@ -102,7 +101,6 @@ def adicionar_agendamento():
             dados["horario"]
         ))
 
-
         if cursor.fetchone():
 
             cursor.close()
@@ -111,7 +109,6 @@ def adicionar_agendamento():
             return jsonify({
                 "erro": "Este horário já está ocupado."
             }), 409
-
 
         # Inserir
 
@@ -135,18 +132,15 @@ def adicionar_agendamento():
             dados.get("status", "Agendado")
         ))
 
-
         conexao.commit()
 
         cursor.close()
         conexao.close()
 
-
         return jsonify({
             "sucesso": True,
             "mensagem": "Agendamento criado com sucesso!"
         })
-
 
     except Exception as erro:
 
@@ -171,7 +165,6 @@ def editar_agendamento(id):
         conexao = conectar_banco()
         cursor = conexao.cursor()
 
-
         # Verificar conflito
 
         cursor.execute("""
@@ -187,7 +180,6 @@ def editar_agendamento(id):
             id
         ))
 
-
         if cursor.fetchone():
 
             cursor.close()
@@ -196,7 +188,6 @@ def editar_agendamento(id):
             return jsonify({
                 "erro": "Este horário já está ocupado."
             }), 409
-
 
         cursor.execute("""
             UPDATE agendamentos
@@ -218,18 +209,15 @@ def editar_agendamento(id):
             id
         ))
 
-
         conexao.commit()
 
         cursor.close()
         conexao.close()
 
-
         return jsonify({
             "sucesso": True,
             "mensagem": "Agendamento atualizado!"
         })
-
 
     except Exception as erro:
 
@@ -252,25 +240,20 @@ def excluir_agendamento(id):
         conexao = conectar_banco()
         cursor = conexao.cursor()
 
-
         cursor.execute("""
             DELETE FROM agendamentos
             WHERE id = %s
         """, (id,))
 
-
         conexao.commit()
-
 
         cursor.close()
         conexao.close()
-
 
         return jsonify({
             "sucesso": True,
             "mensagem": "Agendamento excluído!"
         })
-
 
     except Exception as erro:
 
@@ -293,26 +276,21 @@ def cancelar_agendamento(id):
         conexao = conectar_banco()
         cursor = conexao.cursor()
 
-
         cursor.execute("""
             UPDATE agendamentos
             SET status = 'Cancelado'
             WHERE id = %s
         """, (id,))
 
-
         conexao.commit()
-
 
         cursor.close()
         conexao.close()
-
 
         return jsonify({
             "sucesso": True,
             "mensagem": "Agendamento cancelado!"
         })
-
 
     except Exception as erro:
 
