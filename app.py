@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, jsonify
 import psycopg2
-import os
 from dotenv import load_dotenv
+import os
 
 load_dotenv()
 
@@ -18,7 +18,8 @@ def conectar_banco():
         port=int(os.getenv("DB_PORT", 5432)),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
-        dbname=os.getenv("DB_NAME")
+        dbname=os.getenv("DB_NAME"),
+        sslmode="require"
     )
 
 
