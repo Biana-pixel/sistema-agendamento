@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, jsonify
-import mysql.connector
+import psycopg2
 import os
 from dotenv import load_dotenv
 
@@ -13,12 +13,12 @@ app = Flask(__name__)
 # ======================================================
 
 def conectar_banco():
-    return mysql.connector.connect(
+    return psycopg2.connect(
         host=os.getenv("DB_HOST"),
-        port=int(os.getenv("DB_PORT", 3306)),
+        port=int(os.getenv("DB_PORT", 5432)),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME")
+        dbname=os.getenv("DB_NAME")
     )
 
 
@@ -39,9 +39,8 @@ def inicio():
 def listar_agendamentos():
 
     try:
-
         conexao = conectar_banco()
-        cursor = conexao.cursor(dictionary=True)
+        cursor = conexao.cursor()
 
         cursor.execute("""
             SELECT
@@ -49,16 +48,27 @@ def listar_agendamentos():
                 cliente,
                 telefone,
                 servico,
-                DATE_FORMAT(data_agendamento, '%Y-%m-%d')
-                    AS data_agendamento,
-                TIME_FORMAT(horario, '%H:%i')
-                    AS horario,
+                TO_CHAR(data_agendamento, 'YYYY-MM-DD') AS data_agendamento,
+                TO_CHAR(horario, 'HH24:MI') AS horario,
                 status
             FROM agendamentos
             ORDER BY data_agendamento, horario
         """)
 
-        agendamentos = cursor.fetchall()
+        resultados = cursor.fetchall()
+
+        agendamentos = []
+
+        for linha in resultados:
+            agendamentos.append({
+                "id": linha[0],
+                "cliente": linha[1],
+                "telefone": linha[2],
+                "servico": linha[3],
+                "data_agendamento": linha[4],
+                "horario": linha[5],
+                "status": linha[6]
+            })
 
         cursor.close()
         conexao.close()
@@ -82,7 +92,6 @@ def listar_agendamentos():
 def adicionar_agendamento():
 
     try:
-
         dados = request.get_json()
 
         conexao = conectar_banco()
@@ -159,7 +168,6 @@ def adicionar_agendamento():
 def editar_agendamento(id):
 
     try:
-
         dados = request.get_json()
 
         conexao = conectar_banco()
@@ -236,7 +244,6 @@ def editar_agendamento(id):
 def excluir_agendamento(id):
 
     try:
-
         conexao = conectar_banco()
         cursor = conexao.cursor()
 
@@ -272,7 +279,6 @@ def excluir_agendamento(id):
 def cancelar_agendamento(id):
 
     try:
-
         conexao = conectar_banco()
         cursor = conexao.cursor()
 
